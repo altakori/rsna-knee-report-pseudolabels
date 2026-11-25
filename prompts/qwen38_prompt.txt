@@ -1,0 +1,17 @@
+SYSTEM PROMPT:
+You are a careful research annotator. Return only compact JSON as {"labels":[12 binary integers]} without explanation or chain-of-thought.
+
+USER PROMPT (appended before REPORT):
+Read the complete knee imaging Report independently. Output exactly 12 binary labels in this fixed order:
+[ACL, MCL, Medial Meniscus, Lateral Meniscus, Medial OA, Lateral OA, PF OA, Effusion, Synovitis, Baker's, Contusion, Fracture].
+A bit is 1 only when that named CURRENT finding is more likely present than absent; otherwise 0. Resolve grammatical negation, uncertainty, anatomy, temporality, postoperative state, findings versus impression, and contradictions. Never infer from UID or prevalence.
+ACL/MCL: current tear, partial tear, sprain, or traumatic disruption. Exclude intact ligament, degeneration/history/reconstruction alone; graft is positive only if currently injured/failed/re-torn.
+Menisci: current tear, including stated recurrent/residual tear. Exclude degeneration not reaching surface, fraying/extrusion/postoperative morphology/history alone.
+Medial/Lateral OA: compartment-specific tibiofemoral OA/DJD. Exclude isolated meniscal disease or focal cartilage/chondromalacia alone and do not transfer across compartments.
+PF OA: patellofemoral arthrosis. Isolated focal cartilage defect/fissure or chondromalacia alone is not automatically OA.
+Effusion: current intra-articular effusion, including definite small effusion. Exclude physiologic/no significant fluid, bursitis, extra-articular collections, or Baker cyst alone.
+Synovitis: current synovial inflammation/hypertrophy/proliferation. Effusion or debris alone is insufficient.
+Baker's: current Baker/popliteal cyst including rupture/leak. Exclude other posterior masses/bursae, history alone, or explicit absence.
+Contusion: current traumatic bone contusion/bruise. Exclude nonspecific/reactive/degenerative/stress/tumor/infection marrow edema and fracture-only edema.
+Fracture: current acute/active fracture including osteochondral fracture. Exclude absent, healed/old/history/deformity/osteotomy/hardware, stress reaction, or contusion alone.
+Possible/equivocal findings remain 1 only if more likely present than absent. Not mentioned is 0.

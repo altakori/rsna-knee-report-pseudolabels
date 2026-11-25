@@ -1,0 +1,80 @@
+{
+  "scope": "58 studies x 12 targets; forced-binary report-derived predictions vs common image-adjudicated GT; aggregate only",
+  "input_sha256": {
+    "Luna only": "0e4f7723d43aa5f5d94cb30fa0dfcc5806bdd8f198cc72f7731f192588cd4a84",
+    "Luna + Sol verify": "b59da280d52be2da334bd20afd24d521d67c956518efb695d9ea2fb439133ca6",
+    "Sol-orchestrated": "9cc7d7fd553f29a41a0f6471bcebec4c66f76a236a2dfde12fe85b3c3d6b6ec0",
+    "Qwen (NVFP4)": "1634a001a03716574799bfd39875047d88a7dd293bf8110904832109dfebdbf6",
+    "Qwen (low effort, repeat)": "57796cb9c81b8919d3831ef184d3d6b853146a2896b68efcbde6cd144568d0ec"
+  },
+  "cells": 696,
+  "arms": {
+    "Luna only": {
+      "accuracy": 0.8290229885057471,
+      "error_cells": 119,
+      "positive_calls": 259
+    },
+    "Luna + Sol verify": {
+      "accuracy": 0.8261494252873564,
+      "error_cells": 121,
+      "positive_calls": 257
+    },
+    "Sol-orchestrated": {
+      "accuracy": 0.8232758620689655,
+      "error_cells": 123,
+      "positive_calls": 279
+    },
+    "Qwen (NVFP4)": {
+      "accuracy": 0.8290229885057471,
+      "error_cells": 119,
+      "positive_calls": 265
+    },
+    "Qwen (low effort, repeat)": {
+      "accuracy": 0.8376436781609196,
+      "error_cells": 113,
+      "positive_calls": 263
+    }
+  },
+  "pairs": [
+    {
+      "a": "Luna + Sol verify",
+      "b": "Luna only",
+      "cells_predictions_differ": 12,
+      "only_a_correct": 5,
+      "only_b_correct": 7,
+      "exact_mcnemar_p": 0.7744140625
+    },
+    {
+      "a": "Sol-orchestrated",
+      "b": "Luna only",
+      "cells_predictions_differ": 34,
+      "only_a_correct": 15,
+      "only_b_correct": 19,
+      "exact_mcnemar_p": 0.6075913612730801
+    },
+    {
+      "a": "Sol-orchestrated",
+      "b": "Luna + Sol verify",
+      "cells_predictions_differ": 36,
+      "only_a_correct": 17,
+      "only_b_correct": 19,
+      "exact_mcnemar_p": 0.8679394004284404
+    },
+    {
+      "a": "Qwen (low effort, repeat)",
+      "b": "Qwen (NVFP4)",
+      "cells_predictions_differ": 12,
+      "only_a_correct": 9,
+      "only_b_correct": 3,
+      "exact_mcnemar_p": 0.14599609375
+    }
+  ],
+  "luna_trio_cells_any_disagreement": 41,
+  "luna_trio_cells_all_wrong": 100,
+  "shared_error_cells_of_six": 92,
+  "luna_sol_verify_correct_on_shared_error_cells": 0,
+  "recorded_elsewhere": {
+    "sol_orchestrated_parent_changed_cells": 4,
+    "source": "07_hermes_actual_harness_addendum/hermes_actual_harness_attestation.json total_changed_cells"
+  }
+}

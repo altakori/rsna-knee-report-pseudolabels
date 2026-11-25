@@ -1,0 +1,137 @@
+{
+  "scope": "58 studies x 12 targets; report-derived forced-binary predictions vs common image-adjudicated GT; aggregate only",
+  "input_sha256": {
+    "Commercial LLM": "56519aba41ce824852820ff756c84a10ba54de64e522f07538af630e5faf05df",
+    "GPT-OSS-120B": "e364b42cf820cbf44f6eca20173eb66cc8951f00d2a8c8d17be7a1fc3fe4df64",
+    "Qwen3.8-27B (NVFP4)": "1634a001a03716574799bfd39875047d88a7dd293bf8110904832109dfebdbf6",
+    "Qwen3.8-27B (low, repeat)": "57796cb9c81b8919d3831ef184d3d6b853146a2896b68efcbde6cd144568d0ec",
+    "Agent harness (Sol->Luna)": "9cc7d7fd553f29a41a0f6471bcebec4c66f76a236a2dfde12fe85b3c3d6b6ec0",
+    "Luna only": "0e4f7723d43aa5f5d94cb30fa0dfcc5806bdd8f198cc72f7731f192588cd4a84"
+  },
+  "cells": 696,
+  "per_labeler_accuracy": {
+    "Commercial LLM": 0.8290229885057471,
+    "GPT-OSS-120B": 0.8218390804597702,
+    "Qwen3.8-27B (NVFP4)": 0.8290229885057471,
+    "Qwen3.8-27B (low, repeat)": 0.8376436781609196,
+    "Agent harness (Sol->Luna)": 0.8232758620689655,
+    "Luna only": 0.8290229885057471
+  },
+  "per_labeler_error_cells": {
+    "Commercial LLM": 119,
+    "GPT-OSS-120B": 124,
+    "Qwen3.8-27B (NVFP4)": 119,
+    "Qwen3.8-27B (low, repeat)": 113,
+    "Agent harness (Sol->Luna)": 123,
+    "Luna only": 119
+  },
+  "unanimous_prediction_cells": 639,
+  "cells_wrong_by_any_labeler": 149,
+  "cells_wrong_by_all_labelers": 92,
+  "shared_error_fraction_of_mean_labeler_errors": 0.7698744769874477,
+  "majority_vote_accuracy": 0.8304597701149425,
+  "oracle_any_labeler_correct_accuracy": 0.867816091954023,
+  "pairwise_agreement": {
+    "min": 0.9439655172413793,
+    "mean": 0.9654214559386972,
+    "max": 0.9827586206896551
+  },
+  "per_target": {
+    "ACL": {
+      "n": 58,
+      "positives": 24,
+      "all_wrong": 5,
+      "all_wrong_false_negative": 1,
+      "all_wrong_false_positive": 4,
+      "labelers_disagree": 2
+    },
+    "MCL": {
+      "n": 58,
+      "positives": 9,
+      "all_wrong": 7,
+      "all_wrong_false_negative": 0,
+      "all_wrong_false_positive": 7,
+      "labelers_disagree": 0
+    },
+    "Medial Meniscus": {
+      "n": 58,
+      "positives": 26,
+      "all_wrong": 6,
+      "all_wrong_false_negative": 3,
+      "all_wrong_false_positive": 3,
+      "labelers_disagree": 4
+    },
+    "Lateral Meniscus": {
+      "n": 58,
+      "positives": 23,
+      "all_wrong": 6,
+      "all_wrong_false_negative": 5,
+      "all_wrong_false_positive": 1,
+      "labelers_disagree": 4
+    },
+    "Medial OA": {
+      "n": 58,
+      "positives": 15,
+      "all_wrong": 3,
+      "all_wrong_false_negative": 1,
+      "all_wrong_false_positive": 2,
+      "labelers_disagree": 6
+    },
+    "Lateral OA": {
+      "n": 58,
+      "positives": 11,
+      "all_wrong": 5,
+      "all_wrong_false_negative": 2,
+      "all_wrong_false_positive": 3,
+      "labelers_disagree": 7
+    },
+    "PF OA": {
+      "n": 58,
+      "positives": 21,
+      "all_wrong": 4,
+      "all_wrong_false_negative": 4,
+      "all_wrong_false_positive": 0,
+      "labelers_disagree": 16
+    },
+    "Effusion": {
+      "n": 58,
+      "positives": 35,
+      "all_wrong": 15,
+      "all_wrong_false_negative": 0,
+      "all_wrong_false_positive": 15,
+      "labelers_disagree": 1
+    },
+    "Synovitis": {
+      "n": 58,
+      "positives": 27,
+      "all_wrong": 18,
+      "all_wrong_false_negative": 14,
+      "all_wrong_false_positive": 4,
+      "labelers_disagree": 0
+    },
+    "Baker's": {
+      "n": 58,
+      "positives": 12,
+      "all_wrong": 6,
+      "all_wrong_false_negative": 1,
+      "all_wrong_false_positive": 5,
+      "labelers_disagree": 0
+    },
+    "Contusion": {
+      "n": 58,
+      "positives": 19,
+      "all_wrong": 11,
+      "all_wrong_false_negative": 3,
+      "all_wrong_false_positive": 8,
+      "labelers_disagree": 8
+    },
+    "Fracture": {
+      "n": 58,
+      "positives": 18,
+      "all_wrong": 6,
+      "all_wrong_false_negative": 4,
+      "all_wrong_false_positive": 2,
+      "labelers_disagree": 9
+    }
+  }
+}

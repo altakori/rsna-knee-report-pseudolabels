@@ -1,0 +1,268 @@
+{
+  "scope": "Aggregate-only diagnostics for reviewer revision (Items 1, 4, 5). Zero StudyInstanceUIDs, zero report text.",
+  "input_sha256": {
+    "Commercial LLM": "56519aba41ce824852820ff756c84a10ba54de64e522f07538af630e5faf05df",
+    "GPT-OSS-120B": "e364b42cf820cbf44f6eca20173eb66cc8951f00d2a8c8d17be7a1fc3fe4df64",
+    "Qwen3.8-27B (NVFP4)": "1634a001a03716574799bfd39875047d88a7dd293bf8110904832109dfebdbf6",
+    "Qwen3.8-27B (low, repeat)": "57796cb9c81b8919d3831ef184d3d6b853146a2896b68efcbde6cd144568d0ec",
+    "Agent harness (Sol->Luna)": "9cc7d7fd553f29a41a0f6471bcebec4c66f76a236a2dfde12fe85b3c3d6b6ec0",
+    "Luna only": "0e4f7723d43aa5f5d94cb30fa0dfcc5806bdd8f198cc72f7731f192588cd4a84",
+    "Luna only (detailed jsonl)": "b61234668fed301835acb96c3c9d01fc080ddcd0086ee0b8669377be877c2f88",
+    "Luna + Sol verify (detailed jsonl)": "27568ff48aca48a6fffddeb71737bfd63ce93c2be570f9cf802c276346ba80b2",
+    "Agent harness (Sol->Luna) (detailed jsonl)": "3337925c6137346e3d03c40ec4ae082ed257ec08a37b323a13e64ec4bb7f5290"
+  },
+  "six_labelers_binary_macro_auc_gt58": {
+    "Commercial LLM": 0.8132750074685497,
+    "GPT-OSS-120B": 0.7995331542544366,
+    "Qwen3.8-27B (NVFP4)": 0.8166043177019299,
+    "Qwen3.8-27B (low, repeat)": 0.8251539989401279,
+    "Agent harness (Sol->Luna)": 0.8184641252326302,
+    "Luna only": 0.8116328487163657
+  },
+  "six_labelers_vote_fraction_macro_auc_gt58": 0.8423843937623913,
+  "six_labelers_vote_fraction_per_target_auc": {
+    "ACL": 0.9191176470588235,
+    "MCL": 0.9285714285714286,
+    "Medial Meniscus": 0.8882211538461539,
+    "Lateral Meniscus": 0.8645962732919255,
+    "Medial OA": 0.9341085271317829,
+    "Lateral OA": 0.8471953578336557,
+    "PF OA": 0.851994851994852,
+    "Effusion": 0.6739130434782609,
+    "Synovitis": 0.6762246117084827,
+    "Baker's": 0.9039855072463768,
+    "Contusion": 0.7908232118758435,
+    "Fracture": 0.8298611111111112
+  },
+  "detailed_semantic_and_probability_audit_gt58": {
+    "Luna only": {
+      "cell_accuracy": 0.8290229885057471,
+      "binary_macro_auc": 0.8116328487163657,
+      "probability_polarity_violations": {
+        "hard0_prob_ge_05": 232,
+        "hard1_prob_lt_05": 0,
+        "polarity_valid": false
+      },
+      "uncertain_status_total": 29,
+      "uncertain_with_hard_1": {
+        "total": 15,
+        "fp": 8,
+        "tp": 7
+      },
+      "accuracy_if_uncertain_set_0": 0.8304597701149425,
+      "accuracy_if_abstain_on_uncertain": 0.8380809595202399,
+      "certain_cell_count": 667,
+      "shared_92_semantic_status": {
+        "not_mentioned": 26,
+        "positive": 52,
+        "negative": 11,
+        "uncertain": 2,
+        "conflict": 1
+      },
+      "per_finding_shared_wrong_status": {
+        "Effusion": {
+          "positive": 14,
+          "conflict": 1
+        },
+        "Synovitis": {
+          "not_mentioned": 14,
+          "positive": 4
+        },
+        "MCL": {
+          "positive": 7
+        },
+        "Contusion": {
+          "positive": 7,
+          "negative": 2,
+          "not_mentioned": 1,
+          "uncertain": 1
+        }
+      }
+    },
+    "Luna + Sol verify": {
+      "cell_accuracy": 0.8261494252873564,
+      "binary_macro_auc": 0.8047532223459947,
+      "probability_polarity_violations": {
+        "hard0_prob_ge_05": 67,
+        "hard1_prob_lt_05": 0,
+        "polarity_valid": false
+      },
+      "uncertain_status_total": 37,
+      "uncertain_with_hard_1": {
+        "total": 18,
+        "fp": 9,
+        "tp": 9
+      },
+      "accuracy_if_uncertain_set_0": 0.8261494252873564,
+      "accuracy_if_abstain_on_uncertain": 0.8376327769347496,
+      "certain_cell_count": 659,
+      "shared_92_semantic_status": {
+        "not_mentioned": 26,
+        "positive": 52,
+        "negative": 12,
+        "conflict": 1,
+        "uncertain": 1
+      },
+      "per_finding_shared_wrong_status": {
+        "Effusion": {
+          "positive": 14,
+          "conflict": 1
+        },
+        "Synovitis": {
+          "not_mentioned": 14,
+          "positive": 4
+        },
+        "MCL": {
+          "positive": 7
+        },
+        "Contusion": {
+          "positive": 8,
+          "negative": 2,
+          "not_mentioned": 1
+        }
+      }
+    },
+    "Agent harness (Sol->Luna)": {
+      "cell_accuracy": 0.8232758620689655,
+      "binary_macro_auc": 0.8184641252326302,
+      "probability_polarity_violations": {
+        "hard0_prob_ge_05": 0,
+        "hard1_prob_lt_05": 0,
+        "polarity_valid": true
+      },
+      "uncertain_status_total": 2,
+      "uncertain_with_hard_1": {
+        "total": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "accuracy_if_uncertain_set_0": 0.8232758620689655,
+      "accuracy_if_abstain_on_uncertain": 0.8227665706051873,
+      "certain_cell_count": 694,
+      "shared_92_semantic_status": {
+        "not_mentioned": 37,
+        "positive": 54,
+        "negative": 1
+      },
+      "per_finding_shared_wrong_status": {
+        "Effusion": {
+          "positive": 15
+        },
+        "Synovitis": {
+          "not_mentioned": 14,
+          "positive": 4
+        },
+        "MCL": {
+          "positive": 7
+        },
+        "Contusion": {
+          "positive": 8,
+          "negative": 1,
+          "not_mentioned": 2
+        }
+      },
+      "probability_macro_auc": 0.81822598983509,
+      "per_target_probability_auc": {
+        "ACL": 0.9087009803921569,
+        "MCL": 0.9285714285714286,
+        "Medial Meniscus": 0.8822115384615384,
+        "Lateral Meniscus": 0.8453416149068324,
+        "Medial OA": 0.8968992248062015,
+        "Lateral OA": 0.8433268858800773,
+        "PF OA": 0.7863577863577863,
+        "Effusion": 0.6521739130434783,
+        "Synovitis": 0.6451612903225806,
+        "Baker's": 0.904891304347826,
+        "Contusion": 0.7354925775978407,
+        "Fracture": 0.7895833333333333
+      },
+      "shared_92_extreme_prob_p_ge_0_8_or_le_0_2": 92,
+      "effusion_threshold_sweep": [
+        {
+          "threshold": 0.5,
+          "accuracy": 0.7241379310344828,
+          "fp": 16,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7,
+          "accuracy": 0.7241379310344828,
+          "fp": 16,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8,
+          "accuracy": 0.7241379310344828,
+          "fp": 16,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "accuracy": 0.7241379310344828,
+          "fp": 16,
+          "fn": 0
+        },
+        {
+          "threshold": 0.95,
+          "accuracy": 0.7241379310344828,
+          "fp": 16,
+          "fn": 0
+        }
+      ]
+    }
+  },
+  "v4_factorial_statistics": {
+    "teacher_auc_min": 0.888266493450775,
+    "teacher_auc_max": 0.8918727754877356,
+    "teacher_auc_span": 0.003606282036960562,
+    "correlations_teacher_auc_vs_student_delta": {
+      "seed1_delta": {
+        "n": 4,
+        "pearson_r": -0.7553229890430089,
+        "spearman_rho": -0.8,
+        "spearman_exact_two_sided_p": 0.3333333333333333,
+        "kendall_tau": -0.6666666666666666,
+        "kendall_exact_two_sided_p": 0.3333333333333333
+      },
+      "seed2_delta": {
+        "n": 4,
+        "pearson_r": -0.7145255368534702,
+        "spearman_rho": -0.8,
+        "spearman_exact_two_sided_p": 0.3333333333333333,
+        "kendall_tau": -0.6666666666666666,
+        "kendall_exact_two_sided_p": 0.3333333333333333
+      },
+      "two_seed_mean_delta": {
+        "n": 4,
+        "pearson_r": -0.7559091792150672,
+        "spearman_rho": -0.8,
+        "spearman_exact_two_sided_p": 0.3333333333333333,
+        "kendall_tau": -0.6666666666666666,
+        "kendall_exact_two_sided_p": 0.3333333333333333
+      }
+    },
+    "between_seed_spread": {
+      "+Qwen": {
+        "k_sources": 4,
+        "seed1_delta": 0.023409,
+        "seed2_delta": 0.009466,
+        "mean_delta": 0.0164375,
+        "abs_seed_diff": 0.013942999999999999
+      },
+      "Sol->Harness": {
+        "k_sources": 3,
+        "seed1_delta": 0.016295,
+        "seed2_delta": 0.003811,
+        "mean_delta": 0.010053,
+        "abs_seed_diff": 0.012484
+      },
+      "combined": {
+        "k_sources": 4,
+        "seed1_delta": 0.024024,
+        "seed2_delta": 0.012844,
+        "mean_delta": 0.018434,
+        "abs_seed_diff": 0.01118
+      }
+    }
+  }
+}

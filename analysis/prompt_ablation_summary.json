@@ -1,0 +1,717 @@
+{
+  "scope": "Aggregate-only evaluation of 3-arm DeepSeek-V4.1-Flash-1017 prompt ablation on GT58 (zero UIDs, zero report text).",
+  "prediction_sha256": {
+    "baseline_qwen": "d9d113294279b1bd5afcefd79bf404215ea928d732c8709c10272df9080c86fe",
+    "strict_effusion": "fb5e5c822b1e099ad3db3b8a90a44ff1f1da7f61b7daf36c93a9b058c97929e2",
+    "graded_3level": "35b7d5bbf7f7f3847d2f320259cd8b12bcd787a6d250ed76914be9caeab6c5ac"
+  },
+  "arms": {
+    "baseline_qwen": {
+      "cells": 696,
+      "cell_accuracy": 0.8318965517241379,
+      "error_cells": 117,
+      "macro_sensitivity": 0.7845309684030126,
+      "macro_specificity": 0.8391614988397574,
+      "macro_f1": 0.7442507074573502,
+      "binary_macro_auc": 0.811846233621385,
+      "per_target": {
+        "ACL": {
+          "tp": 23,
+          "tn": 30,
+          "fp": 4,
+          "fn": 1,
+          "accuracy": 0.9137931034482759,
+          "sensitivity": 0.9583333333333334,
+          "specificity": 0.8823529411764706,
+          "f1": 0.9019607843137255,
+          "binary_auc": 0.9203431372549019
+        },
+        "MCL": {
+          "tp": 9,
+          "tn": 42,
+          "fp": 7,
+          "fn": 0,
+          "accuracy": 0.8793103448275862,
+          "sensitivity": 1.0,
+          "specificity": 0.8571428571428571,
+          "f1": 0.72,
+          "binary_auc": 0.9285714285714286
+        },
+        "Medial Meniscus": {
+          "tp": 23,
+          "tn": 29,
+          "fp": 3,
+          "fn": 3,
+          "accuracy": 0.896551724137931,
+          "sensitivity": 0.8846153846153846,
+          "specificity": 0.90625,
+          "f1": 0.8846153846153846,
+          "binary_auc": 0.8954326923076923
+        },
+        "Lateral Meniscus": {
+          "tp": 18,
+          "tn": 33,
+          "fp": 2,
+          "fn": 5,
+          "accuracy": 0.8793103448275862,
+          "sensitivity": 0.782608695652174,
+          "specificity": 0.9428571428571428,
+          "f1": 0.8372093023255814,
+          "binary_auc": 0.8627329192546583
+        },
+        "Medial OA": {
+          "tp": 13,
+          "tn": 39,
+          "fp": 4,
+          "fn": 2,
+          "accuracy": 0.896551724137931,
+          "sensitivity": 0.8666666666666667,
+          "specificity": 0.9069767441860465,
+          "f1": 0.8125,
+          "binary_auc": 0.8868217054263566
+        },
+        "Lateral OA": {
+          "tp": 7,
+          "tn": 43,
+          "fp": 4,
+          "fn": 4,
+          "accuracy": 0.8620689655172413,
+          "sensitivity": 0.6363636363636364,
+          "specificity": 0.9148936170212766,
+          "f1": 0.6363636363636364,
+          "binary_auc": 0.7756286266924565
+        },
+        "PF OA": {
+          "tp": 9,
+          "tn": 36,
+          "fp": 1,
+          "fn": 12,
+          "accuracy": 0.7758620689655172,
+          "sensitivity": 0.42857142857142855,
+          "specificity": 0.972972972972973,
+          "f1": 0.5806451612903226,
+          "binary_auc": 0.7007722007722008
+        },
+        "Effusion": {
+          "tp": 35,
+          "tn": 7,
+          "fp": 16,
+          "fn": 0,
+          "accuracy": 0.7241379310344828,
+          "sensitivity": 1.0,
+          "specificity": 0.30434782608695654,
+          "f1": 0.813953488372093,
+          "binary_auc": 0.6521739130434783
+        },
+        "Synovitis": {
+          "tp": 13,
+          "tn": 27,
+          "fp": 4,
+          "fn": 14,
+          "accuracy": 0.6896551724137931,
+          "sensitivity": 0.48148148148148145,
+          "specificity": 0.8709677419354839,
+          "f1": 0.5909090909090909,
+          "binary_auc": 0.6762246117084827
+        },
+        "Baker's": {
+          "tp": 11,
+          "tn": 41,
+          "fp": 5,
+          "fn": 1,
+          "accuracy": 0.896551724137931,
+          "sensitivity": 0.9166666666666666,
+          "specificity": 0.8913043478260869,
+          "f1": 0.7857142857142857,
+          "binary_auc": 0.9039855072463768
+        },
+        "Contusion": {
+          "tp": 14,
+          "tn": 31,
+          "fp": 8,
+          "fn": 5,
+          "accuracy": 0.7758620689655172,
+          "sensitivity": 0.7368421052631579,
+          "specificity": 0.7948717948717948,
+          "f1": 0.6829268292682927,
+          "binary_auc": 0.7658569500674763
+        },
+        "Fracture": {
+          "tp": 13,
+          "tn": 33,
+          "fp": 7,
+          "fn": 5,
+          "accuracy": 0.7931034482758621,
+          "sensitivity": 0.7222222222222222,
+          "specificity": 0.825,
+          "f1": 0.6842105263157895,
+          "binary_auc": 0.7736111111111111
+        }
+      }
+    },
+    "strict_effusion": {
+      "cells": 696,
+      "cell_accuracy": 0.8362068965517241,
+      "error_cells": 114,
+      "macro_sensitivity": 0.7601018400265159,
+      "macro_specificity": 0.8920465589692671,
+      "macro_f1": 0.7406167560524309,
+      "binary_macro_auc": 0.8260741994978914,
+      "per_target": {
+        "ACL": {
+          "tp": 23,
+          "tn": 30,
+          "fp": 4,
+          "fn": 1,
+          "accuracy": 0.9137931034482759,
+          "sensitivity": 0.9583333333333334,
+          "specificity": 0.8823529411764706,
+          "f1": 0.9019607843137255,
+          "binary_auc": 0.9203431372549019
+        },
+        "MCL": {
+          "tp": 9,
+          "tn": 42,
+          "fp": 7,
+          "fn": 0,
+          "accuracy": 0.8793103448275862,
+          "sensitivity": 1.0,
+          "specificity": 0.8571428571428571,
+          "f1": 0.72,
+          "binary_auc": 0.9285714285714286
+        },
+        "Medial Meniscus": {
+          "tp": 23,
+          "tn": 29,
+          "fp": 3,
+          "fn": 3,
+          "accuracy": 0.896551724137931,
+          "sensitivity": 0.8846153846153846,
+          "specificity": 0.90625,
+          "f1": 0.8846153846153846,
+          "binary_auc": 0.8954326923076923
+        },
+        "Lateral Meniscus": {
+          "tp": 18,
+          "tn": 33,
+          "fp": 2,
+          "fn": 5,
+          "accuracy": 0.8793103448275862,
+          "sensitivity": 0.782608695652174,
+          "specificity": 0.9428571428571428,
+          "f1": 0.8372093023255814,
+          "binary_auc": 0.8627329192546583
+        },
+        "Medial OA": {
+          "tp": 13,
+          "tn": 39,
+          "fp": 4,
+          "fn": 2,
+          "accuracy": 0.896551724137931,
+          "sensitivity": 0.8666666666666667,
+          "specificity": 0.9069767441860465,
+          "f1": 0.8125,
+          "binary_auc": 0.8868217054263566
+        },
+        "Lateral OA": {
+          "tp": 7,
+          "tn": 41,
+          "fp": 6,
+          "fn": 4,
+          "accuracy": 0.8275862068965517,
+          "sensitivity": 0.6363636363636364,
+          "specificity": 0.8723404255319149,
+          "f1": 0.5833333333333334,
+          "binary_auc": 0.7543520309477756
+        },
+        "PF OA": {
+          "tp": 9,
+          "tn": 36,
+          "fp": 1,
+          "fn": 12,
+          "accuracy": 0.7758620689655172,
+          "sensitivity": 0.42857142857142855,
+          "specificity": 0.972972972972973,
+          "f1": 0.5806451612903226,
+          "binary_auc": 0.7007722007722008
+        },
+        "Effusion": {
+          "tp": 23,
+          "tn": 22,
+          "fp": 1,
+          "fn": 12,
+          "accuracy": 0.7758620689655172,
+          "sensitivity": 0.6571428571428571,
+          "specificity": 0.9565217391304348,
+          "f1": 0.7796610169491526,
+          "binary_auc": 0.8068322981366459
+        },
+        "Synovitis": {
+          "tp": 13,
+          "tn": 27,
+          "fp": 4,
+          "fn": 14,
+          "accuracy": 0.6896551724137931,
+          "sensitivity": 0.48148148148148145,
+          "specificity": 0.8709677419354839,
+          "f1": 0.5909090909090909,
+          "binary_auc": 0.6762246117084827
+        },
+        "Baker's": {
+          "tp": 11,
+          "tn": 41,
+          "fp": 5,
+          "fn": 1,
+          "accuracy": 0.896551724137931,
+          "sensitivity": 0.9166666666666666,
+          "specificity": 0.8913043478260869,
+          "f1": 0.7857142857142857,
+          "binary_auc": 0.9039855072463768
+        },
+        "Contusion": {
+          "tp": 16,
+          "tn": 31,
+          "fp": 8,
+          "fn": 3,
+          "accuracy": 0.8103448275862069,
+          "sensitivity": 0.8421052631578947,
+          "specificity": 0.7948717948717948,
+          "f1": 0.7441860465116279,
+          "binary_auc": 0.8184885290148448
+        },
+        "Fracture": {
+          "tp": 12,
+          "tn": 34,
+          "fp": 6,
+          "fn": 6,
+          "accuracy": 0.7931034482758621,
+          "sensitivity": 0.6666666666666666,
+          "specificity": 0.85,
+          "f1": 0.6666666666666666,
+          "binary_auc": 0.7583333333333333
+        }
+      }
+    },
+    "graded_3level_ge1": {
+      "cells": 696,
+      "cell_accuracy": 0.8117816091954023,
+      "error_cells": 131,
+      "macro_sensitivity": 0.8345126144372905,
+      "macro_specificity": 0.787189265734014,
+      "macro_f1": 0.7380378336911203,
+      "binary_macro_auc": 0.8108509400856522,
+      "per_target": {
+        "ACL": {
+          "tp": 23,
+          "tn": 28,
+          "fp": 6,
+          "fn": 1,
+          "accuracy": 0.8793103448275862,
+          "sensitivity": 0.9583333333333334,
+          "specificity": 0.8235294117647058,
+          "f1": 0.8679245283018868,
+          "binary_auc": 0.8909313725490197
+        },
+        "MCL": {
+          "tp": 9,
+          "tn": 40,
+          "fp": 9,
+          "fn": 0,
+          "accuracy": 0.8448275862068966,
+          "sensitivity": 1.0,
+          "specificity": 0.8163265306122449,
+          "f1": 0.6666666666666666,
+          "binary_auc": 0.9081632653061225
+        },
+        "Medial Meniscus": {
+          "tp": 23,
+          "tn": 27,
+          "fp": 5,
+          "fn": 3,
+          "accuracy": 0.8620689655172413,
+          "sensitivity": 0.8846153846153846,
+          "specificity": 0.84375,
+          "f1": 0.8518518518518519,
+          "binary_auc": 0.8641826923076923
+        },
+        "Lateral Meniscus": {
+          "tp": 18,
+          "tn": 30,
+          "fp": 5,
+          "fn": 5,
+          "accuracy": 0.8275862068965517,
+          "sensitivity": 0.782608695652174,
+          "specificity": 0.8571428571428571,
+          "f1": 0.782608695652174,
+          "binary_auc": 0.8198757763975155
+        },
+        "Medial OA": {
+          "tp": 14,
+          "tn": 37,
+          "fp": 6,
+          "fn": 1,
+          "accuracy": 0.8793103448275862,
+          "sensitivity": 0.9333333333333333,
+          "specificity": 0.8604651162790697,
+          "f1": 0.8,
+          "binary_auc": 0.8968992248062015
+        },
+        "Lateral OA": {
+          "tp": 9,
+          "tn": 40,
+          "fp": 7,
+          "fn": 2,
+          "accuracy": 0.8448275862068966,
+          "sensitivity": 0.8181818181818182,
+          "specificity": 0.851063829787234,
+          "f1": 0.6666666666666666,
+          "binary_auc": 0.8346228239845261
+        },
+        "PF OA": {
+          "tp": 13,
+          "tn": 29,
+          "fp": 8,
+          "fn": 8,
+          "accuracy": 0.7241379310344828,
+          "sensitivity": 0.6190476190476191,
+          "specificity": 0.7837837837837838,
+          "f1": 0.6190476190476191,
+          "binary_auc": 0.7014157014157014
+        },
+        "Effusion": {
+          "tp": 35,
+          "tn": 7,
+          "fp": 16,
+          "fn": 0,
+          "accuracy": 0.7241379310344828,
+          "sensitivity": 1.0,
+          "specificity": 0.30434782608695654,
+          "f1": 0.813953488372093,
+          "binary_auc": 0.6521739130434783
+        },
+        "Synovitis": {
+          "tp": 13,
+          "tn": 27,
+          "fp": 4,
+          "fn": 14,
+          "accuracy": 0.6896551724137931,
+          "sensitivity": 0.48148148148148145,
+          "specificity": 0.8709677419354839,
+          "f1": 0.5909090909090909,
+          "binary_auc": 0.6762246117084827
+        },
+        "Baker's": {
+          "tp": 11,
+          "tn": 41,
+          "fp": 5,
+          "fn": 1,
+          "accuracy": 0.896551724137931,
+          "sensitivity": 0.9166666666666666,
+          "specificity": 0.8913043478260869,
+          "f1": 0.7857142857142857,
+          "binary_auc": 0.9039855072463768
+        },
+        "Contusion": {
+          "tp": 16,
+          "tn": 29,
+          "fp": 10,
+          "fn": 3,
+          "accuracy": 0.7758620689655172,
+          "sensitivity": 0.8421052631578947,
+          "specificity": 0.7435897435897436,
+          "f1": 0.7111111111111111,
+          "binary_auc": 0.7928475033738192
+        },
+        "Fracture": {
+          "tp": 14,
+          "tn": 32,
+          "fp": 8,
+          "fn": 4,
+          "accuracy": 0.7931034482758621,
+          "sensitivity": 0.7777777777777778,
+          "specificity": 0.8,
+          "f1": 0.7,
+          "binary_auc": 0.7888888888888889
+        }
+      }
+    },
+    "graded_3level_ge2": {
+      "cells": 696,
+      "cell_accuracy": 0.8160919540229885,
+      "error_cells": 128,
+      "macro_sensitivity": 0.6279199573345263,
+      "macro_specificity": 0.930574575108989,
+      "macro_f1": 0.6880130262856943,
+      "binary_macro_auc": 0.7792472662217577,
+      "per_target": {
+        "ACL": {
+          "tp": 22,
+          "tn": 32,
+          "fp": 2,
+          "fn": 2,
+          "accuracy": 0.9310344827586207,
+          "sensitivity": 0.9166666666666666,
+          "specificity": 0.9411764705882353,
+          "f1": 0.9166666666666666,
+          "binary_auc": 0.928921568627451
+        },
+        "MCL": {
+          "tp": 8,
+          "tn": 47,
+          "fp": 2,
+          "fn": 1,
+          "accuracy": 0.9482758620689655,
+          "sensitivity": 0.8888888888888888,
+          "specificity": 0.9591836734693877,
+          "f1": 0.8421052631578947,
+          "binary_auc": 0.9240362811791383
+        },
+        "Medial Meniscus": {
+          "tp": 22,
+          "tn": 29,
+          "fp": 3,
+          "fn": 4,
+          "accuracy": 0.8793103448275862,
+          "sensitivity": 0.8461538461538461,
+          "specificity": 0.90625,
+          "f1": 0.8627450980392157,
+          "binary_auc": 0.8762019230769231
+        },
+        "Lateral Meniscus": {
+          "tp": 15,
+          "tn": 33,
+          "fp": 2,
+          "fn": 8,
+          "accuracy": 0.8275862068965517,
+          "sensitivity": 0.6521739130434783,
+          "specificity": 0.9428571428571428,
+          "f1": 0.75,
+          "binary_auc": 0.7975155279503106
+        },
+        "Medial OA": {
+          "tp": 9,
+          "tn": 41,
+          "fp": 2,
+          "fn": 6,
+          "accuracy": 0.8620689655172413,
+          "sensitivity": 0.6,
+          "specificity": 0.9534883720930233,
+          "f1": 0.6923076923076923,
+          "binary_auc": 0.7767441860465116
+        },
+        "Lateral OA": {
+          "tp": 7,
+          "tn": 42,
+          "fp": 5,
+          "fn": 4,
+          "accuracy": 0.8448275862068966,
+          "sensitivity": 0.6363636363636364,
+          "specificity": 0.8936170212765957,
+          "f1": 0.6086956521739131,
+          "binary_auc": 0.7649903288201161
+        },
+        "PF OA": {
+          "tp": 10,
+          "tn": 37,
+          "fp": 0,
+          "fn": 11,
+          "accuracy": 0.8103448275862069,
+          "sensitivity": 0.47619047619047616,
+          "specificity": 1.0,
+          "f1": 0.6451612903225806,
+          "binary_auc": 0.7380952380952381
+        },
+        "Effusion": {
+          "tp": 13,
+          "tn": 22,
+          "fp": 1,
+          "fn": 22,
+          "accuracy": 0.603448275862069,
+          "sensitivity": 0.37142857142857144,
+          "specificity": 0.9565217391304348,
+          "f1": 0.5306122448979592,
+          "binary_auc": 0.6639751552795031
+        },
+        "Synovitis": {
+          "tp": 8,
+          "tn": 29,
+          "fp": 2,
+          "fn": 19,
+          "accuracy": 0.6379310344827587,
+          "sensitivity": 0.2962962962962963,
+          "specificity": 0.9354838709677419,
+          "f1": 0.43243243243243246,
+          "binary_auc": 0.6158900836320191
+        },
+        "Baker's": {
+          "tp": 8,
+          "tn": 44,
+          "fp": 2,
+          "fn": 4,
+          "accuracy": 0.896551724137931,
+          "sensitivity": 0.6666666666666666,
+          "specificity": 0.9565217391304348,
+          "f1": 0.7272727272727273,
+          "binary_auc": 0.8115942028985508
+        },
+        "Contusion": {
+          "tp": 13,
+          "tn": 34,
+          "fp": 5,
+          "fn": 6,
+          "accuracy": 0.8103448275862069,
+          "sensitivity": 0.6842105263157895,
+          "specificity": 0.8717948717948718,
+          "f1": 0.7027027027027027,
+          "binary_auc": 0.7780026990553306
+        },
+        "Fracture": {
+          "tp": 9,
+          "tn": 34,
+          "fp": 6,
+          "fn": 9,
+          "accuracy": 0.7413793103448276,
+          "sensitivity": 0.5,
+          "specificity": 0.85,
+          "f1": 0.5454545454545454,
+          "binary_auc": 0.675
+        }
+      }
+    }
+  },
+  "graded_3level_ordinal": {
+    "macro_auc": 0.8434371073896051,
+    "per_target_auc": {
+      "ACL": 0.9436274509803921,
+      "MCL": 0.9693877551020408,
+      "Medial Meniscus": 0.8888221153846154,
+      "Lateral Meniscus": 0.8440993788819876,
+      "Medial OA": 0.9170542635658915,
+      "Lateral OA": 0.8384912959381045,
+      "PF OA": 0.752895752895753,
+      "Effusion": 0.7596273291925466,
+      "Synovitis": 0.6798088410991637,
+      "Baker's": 0.9202898550724637,
+      "Contusion": 0.8265856950067476,
+      "Fracture": 0.7805555555555556
+    },
+    "level_counts": {
+      "ACL": {
+        "0": 29,
+        "1": 5,
+        "2": 24
+      },
+      "MCL": {
+        "0": 40,
+        "1": 8,
+        "2": 10
+      },
+      "Medial Meniscus": {
+        "0": 30,
+        "1": 3,
+        "2": 25
+      },
+      "Lateral Meniscus": {
+        "0": 35,
+        "1": 6,
+        "2": 17
+      },
+      "Medial OA": {
+        "0": 38,
+        "1": 9,
+        "2": 11
+      },
+      "Lateral OA": {
+        "0": 42,
+        "1": 4,
+        "2": 12
+      },
+      "PF OA": {
+        "0": 37,
+        "1": 11,
+        "2": 10
+      },
+      "Effusion": {
+        "0": 7,
+        "1": 37,
+        "2": 14
+      },
+      "Synovitis": {
+        "0": 41,
+        "1": 7,
+        "2": 10
+      },
+      "Baker's": {
+        "0": 42,
+        "1": 6,
+        "2": 10
+      },
+      "Contusion": {
+        "0": 32,
+        "1": 8,
+        "2": 18
+      },
+      "Fracture": {
+        "0": 36,
+        "1": 7,
+        "2": 15
+      }
+    },
+    "effusion_levels_by_gt": {
+      "gt_0": {
+        "0": 7,
+        "1": 15,
+        "2": 1
+      },
+      "gt_1": {
+        "0": 0,
+        "1": 22,
+        "2": 13
+      }
+    }
+  },
+  "paired_mcnemar": {
+    "strict_vs_baseline_all_696": {
+      "cells": 696,
+      "differ": 35,
+      "only_a_correct": 19,
+      "only_b_correct": 16,
+      "exact_mcnemar_p": 0.7358788008568808
+    },
+    "strict_vs_baseline_effusion_58": {
+      "cells": 58,
+      "differ": 27,
+      "only_a_correct": 15,
+      "only_b_correct": 12,
+      "exact_mcnemar_p": 0.7011080384254456
+    },
+    "graded_ge2_vs_baseline_all_696": {
+      "cells": 696,
+      "differ": 105,
+      "only_a_correct": 47,
+      "only_b_correct": 58,
+      "exact_mcnemar_p": 0.3291371261661389
+    },
+    "graded_ge2_vs_baseline_effusion_58": {
+      "cells": 58,
+      "differ": 37,
+      "only_a_correct": 15,
+      "only_b_correct": 22,
+      "exact_mcnemar_p": 0.3240086000878364
+    },
+    "graded_ge2_vs_graded_ge1_all_696": {
+      "cells": 696,
+      "differ": 111,
+      "only_a_correct": 57,
+      "only_b_correct": 54,
+      "exact_mcnemar_p": 0.8495501873144536
+    },
+    "graded_ge2_vs_graded_ge1_effusion_58": {
+      "cells": 58,
+      "differ": 37,
+      "only_a_correct": 15,
+      "only_b_correct": 22,
+      "exact_mcnemar_p": 0.3240086000878364
+    }
+  }
+}

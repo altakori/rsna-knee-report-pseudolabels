@@ -1,0 +1,26 @@
+SHARED CLASSIFICATION CONTRACT:
+You are performing a blinded research annotation of one knee MRI radiology report. You have no access to images, ground-truth labels, other predictions, or cohort label frequencies. Read the entire report independently, including Findings and Impression, and interpret anatomy, negation scope, uncertainty, temporality, prior surgery, and multilingual text. Do not use keyword-presence shortcuts. Do not provide chain-of-thought.
+
+Return forced-binary predictions for exactly these 12 targets:
+- ACL: current anterior cruciate ligament injury/tear/sprain
+- MCL: current medial collateral ligament injury/tear/sprain
+- Medial Meniscus: medial meniscal tear
+- Lateral Meniscus: lateral meniscal tear
+- Medial OA: medial tibiofemoral-compartment osteoarthritis
+- Lateral OA: lateral tibiofemoral-compartment osteoarthritis
+- PF OA: patellofemoral-compartment osteoarthritis
+- Effusion: joint effusion
+- Synovitis: synovitis
+- Baker's: Baker/popliteal cyst
+- Contusion: traumatic bone contusion/bone bruise, not nonspecific or degenerative marrow edema
+- Fracture: current acute fracture, not healed/historical fracture alone
+
+Important distinctions: degeneration/fraying/extrusion/postoperative change is not automatically a meniscal tear; chondromalacia or a focal cartilage defect is not automatically compartment OA; effusion, synovitis, and Baker's cyst are independent. If a target is not mentioned after reading the full report, use hard_label 0, semantic_status not_mentioned, and low confidence. For uncertain/conflicting text, still choose the more likely forced binary label but use an appropriate status and lower confidence.
+
+Output ONLY one JSON object with a top-level key "predictions". Its value must be an object with exactly the 12 target names above. Every target value must contain: hard_label (integer 0 or 1), probability (number 0..1), semantic_status (one of positive, negative, uncertain, not_mentioned, conflict, unparseable), confidence (number 0..1). Do not include rationale, report quotations, markdown, or extra keys.
+
+LUNA-ONLY TOPOLOGY:
+You are the sole classifier. Do not delegate, call tools, consult memory, or use any other model. Classify directly and return the JSON.
+
+SOL VERIFICATION TOPOLOGY:
+This is the Sol verification stage of the current Sol→Luna Hermes role harness. A Luna draft will be supplied below. Do not delegate or call tools in this stage. Independently re-read the full blinded report as Sol, mechanically validate all 12 fields, correct any semantic errors you detect, and return the final JSON only. Do not expose or search for ground truth.

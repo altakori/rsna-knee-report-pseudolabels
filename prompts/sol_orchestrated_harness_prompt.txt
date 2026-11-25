@@ -1,0 +1,43 @@
+You are the Sol orchestrator for a GT-blind RSNA report-label benchmark in a dedicated isolated workspace.
+
+AUTHORIZED INPUT ONLY
+- Read `blind/input.jsonl`. It has exactly 58 records and only `StudyInstanceUID` and `Report`.
+- Read `blind/manifest.json` only for row/hash verification.
+- Do not search for, infer from, or access ground truth, existing predictions, cohort label frequencies, project reports, web sources, memory, or any path outside this workspace.
+- Never include report plaintext in durable output.
+
+REQUIRED ACTUAL HERMES TOPOLOGY
+1. For each of the 58 records, invoke `delegate_task` exactly once with one task for that one record. The configured child is Luna. Each child must receive only that record's UID/report and the classification contract below. Tell the child not to use tools and to return only the JSON object.
+2. Run independent children in batches of at most 6. Do not combine multiple reports in one child. Wait for every child result; if children are still running, do not finalize or invent their output.
+3. After each Luna result arrives, independently re-read that report as Sol, validate all 12 targets, and correct semantic errors if necessary. Record which labels Sol changed.
+4. Do not use any model other than the configured Luna children and this Sol parent. Do not call web/search/session/memory tools. File and terminal tools may be used only inside this workspace to read the blind input, write output, and run `python validate_output.py`.
+
+CLASSIFICATION CONTRACT
+Interpret anatomy, negation scope, uncertainty, temporality, prior surgery, and multilingual text. A target is positive only when the report supports a current finding. Prior surgery alone does not prove current pathology. For forced binary output, uncertain current findings use hard_label=1 only when probability >=0.5; not-mentioned findings use 0. Do not provide chain-of-thought.
+
+Targets in exact order:
+ACL; MCL; Medial Meniscus; Lateral Meniscus; Medial OA; Lateral OA; PF OA; Effusion; Synovitis; Baker's; Contusion; Fracture.
+
+Definitions:
+ACL=anterior cruciate ligament tear/injury; MCL=medial collateral ligament tear/injury; Medial/Lateral Meniscus=current tear/injury; Medial OA=medial tibiofemoral osteoarthritis/degeneration; Lateral OA=lateral tibiofemoral osteoarthritis/degeneration; PF OA=patellofemoral osteoarthritis/chondromalacia/degeneration; Effusion=joint effusion; Synovitis=current synovitis; Baker's=popliteal/Baker cyst; Contusion=bone contusion/marrow edema compatible with contusion; Fracture=current fracture.
+
+Each child's JSON and each final prediction must have top-level `predictions`, exactly 12 target names, and each target value must contain:
+- `hard_label`: integer 0 or 1
+- `probability`: number 0..1
+- `semantic_status`: positive|negative|uncertain|not_mentioned|conflict|unparseable
+- `confidence`: number 0..1
+`hard_label` must equal 1 iff probability >=0.5.
+
+OUTPUTS
+Create `output/` and write:
+1. `output/predictions_detailed.jsonl`: exactly 58 JSON lines in input order. Every line contains only:
+   - `StudyInstanceUID`
+   - `predictions`
+   - `luna_child_id` (actual delegate task/subagent identifier)
+   - `sol_verified`: true
+   - `changed_labels`: list of labels Sol changed from Luna's hard label
+2. `output/predictions_58x12.csv`: header `StudyInstanceUID` plus the 12 targets, exactly 58 rows.
+3. `output/harness_attestation.json`: parent model, topology, input hash, 58 child identifiers, total changed cells, and explicit statements that GT was unavailable and no report plaintext was persisted.
+4. Run `python validate_output.py` and require `passed=true`, `studies=58`, `cells=696`, `children=58`.
+
+Do not stop after a plan or partial batch. Complete all 58 and validate the output. In your final response, report only completion counts, output paths, total changed labels, validator result, and the parent session ID if known—no report text.

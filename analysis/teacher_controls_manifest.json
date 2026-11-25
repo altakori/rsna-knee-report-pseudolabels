@@ -1,0 +1,64 @@
+{
+  "arms": [
+    "base_v1",
+    "actual_replace_sol",
+    "qwen_add",
+    "combined",
+    "base_redundant_4th",
+    "base_entropy_matched",
+    "base_temp_matched",
+    "base_label_smooth_005"
+  ],
+  "base_entropy_matched_eps_by_target": {
+    "ACL": 0.0,
+    "Baker's": 0.0,
+    "Contusion": 0.0,
+    "Effusion": 0.0,
+    "Fracture": 0.0,
+    "Lateral Meniscus": 0.0,
+    "Lateral OA": 0.0,
+    "MCL": 0.0,
+    "Medial Meniscus": 0.0,
+    "Medial OA": 0.0,
+    "PF OA": 0.019250648082977488,
+    "Synovitis": 0.0
+  },
+  "base_temp_matched_T_by_target": {
+    "ACL": 0.8872143150938754,
+    "Baker's": 0.8176597529196363,
+    "Contusion": 0.8629223784101812,
+    "Effusion": 0.8587983967892971,
+    "Fracture": 0.8366279804329098,
+    "Lateral Meniscus": 0.8764183570301451,
+    "Lateral OA": 0.9214460328347163,
+    "MCL": 0.8909523624117783,
+    "Medial Meniscus": 0.8646954504801192,
+    "Medial OA": 0.9305222795155366,
+    "PF OA": 1.0571277989105812,
+    "Synovitis": 0.7614142031895217
+  },
+  "exclude_gt58": false,
+  "gold_rows": 58,
+  "non_gold_mean_binary_entropy": {
+    "actual_replace_sol": 0.34024994484912346,
+    "base_entropy_matched": 0.34571957528128006,
+    "base_label_smooth_005": 0.3868739532017013,
+    "base_redundant_4th": 0.29335986132370173,
+    "base_temp_matched": 0.30320220604811665,
+    "base_v1": 0.34410496777096905,
+    "combined": 0.3032022060479864,
+    "qwen_add": 0.305658858936461
+  },
+  "non_gold_rows": 4349,
+  "output_sha256": {
+    "teacher_actual_replace_sol.csv": "8f3943815dee100ae49eaaabe4b9c0ed1b2b44dd75a59fe3ccfcbd2f9776ea68",
+    "teacher_base_entropy_matched.csv": "1a65ab119e78fe9c35c7f7a0cf615a259d367af350b967413868e521739630f6",
+    "teacher_base_label_smooth_005.csv": "d7b3d38aa514481bb0f9d955f8b3d38d538078ce2f4518ec38ceac621f3d9baa",
+    "teacher_base_redundant_4th.csv": "86feb6b5646d09401411263bd74e0cad011459ad47994b53de0e2758226a85ac",
+    "teacher_base_temp_matched.csv": "4d28fef164041f9c9907c5be5e328565ba8cb8ef1edb6795a3068286066cd1b3",
+    "teacher_base_v1.csv": "703ed2b8911849239b8fc654405fe3482a5be0030b77c7cc5f64fb55a7cef9e0",
+    "teacher_combined.csv": "936a9c993d5a5fae106233cf20388002305f15396c7647a9300cccaecbe35a34",
+    "teacher_qwen_add.csv": "d7c3e570cbd1ab67c2ab98cba1b0ec12f363b24632bb4f5dc3cc91903f76679b"
+  },
+  "schema_version": 2
+}
