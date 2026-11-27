@@ -29,7 +29,7 @@ Public code, verbatim prompts, deterministic label rules, and aggregate-only ana
 
 ## Data availability
 
-The RSNA 2026 Knee Abnormality Detection dataset is governed by the Kaggle competition rules and the RSNA MIRA research-use agreement. Accordingly, this repository contains **no** MRI images, free-text radiology reports, study identifiers, derived study-level labels, or per-study predictions. Researchers may obtain the competition data directly from RSNA/Kaggle under the MIRA terms; non-restricted aggregate records are available from the authors on request.
+The RSNA 2026 Knee Abnormality Detection dataset is governed by the Kaggle competition rules and the RSNA MIRA research-use agreement. Accordingly, this repository contains **no** MRI images, free-text radiology reports, study identifiers, derived study-level labels, or per-study predictions. Student model training scripts and raw study-level teacher-AUC scripts depend on restricted competition file schemas and are not included in this aggregate release. Researchers may obtain the competition data directly from RSNA/Kaggle under the MIRA terms; non-restricted aggregate records are available from the authors on request.
 
 ## Reproducing figures from aggregate summaries
 
@@ -43,6 +43,6 @@ To re-run the aggregate scripts from sealed cell-level comparison CSVs or traini
 python analysis/shared_error_analysis.py <reports_root> analysis/shared_error_summary.json
 python analysis/harness_comparison.py <reports_root> analysis/harness_comparison.json
 python analysis/reviewer_response_diagnostics.py <reports_root> analysis/reviewer_response_diagnostics.json
-python analysis/eval_dgx_prompt_ablation.py --gold <gold58.csv> --pred-dir <ablation_dir> --output analysis/prompt_ablation_summary.json
+python analysis/eval_dgx_prompt_ablation.py --train-csv <train_UTF8.csv> --pred-dir <ablation_dir> --output analysis/prompt_ablation_summary.json
 python analysis/eval_v4_controls_and_multiseed.py --root <runs_root> --output analysis/v4_controls_20261125_final.json
 ```

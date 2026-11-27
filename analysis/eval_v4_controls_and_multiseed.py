@@ -323,6 +323,7 @@ def main() -> None:
         "comparisons": comparisons,
         "multi_seed_summary": multi_seed,
         "multi_seed_head_to_head": multi_seed_h2h,
+        "teacher_gt58_soft_auc": teacher_aucs,
         "teacher_vs_student_corr_s12": corr_s12,
         "teacher_vs_student_corr_s123": corr_s123,
     }
@@ -331,6 +332,7 @@ def main() -> None:
     print(json.dumps({
         "multi_seed_summary": multi_seed,
         "multi_seed_head_to_head": multi_seed_h2h,
+        "teacher_gt58_soft_auc": teacher_aucs,
         "teacher_vs_student_corr_s12": corr_s12,
         "teacher_vs_student_corr_s123": corr_s123,
     }, indent=2))

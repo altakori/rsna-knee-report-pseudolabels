@@ -669,6 +669,15 @@
       "sd": 0.005281198641660004
     }
   },
+  "teacher_gt58_soft_auc": {
+    "base_v1": 0.8918727754877356,
+    "qwen_add": 0.890560900250942,
+    "actual_replace_sol": 0.8892051106061215,
+    "combined": 0.888266493450775,
+    "base_temp_matched": 0.8918727754877356,
+    "base_redundant_4th": 0.891968094901562,
+    "base_label_smooth_005": 0.8918727754877356
+  },
   "teacher_vs_student_corr_s12": {
     "seeds": [
       "seed1",

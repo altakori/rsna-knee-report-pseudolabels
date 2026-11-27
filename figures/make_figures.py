@@ -73,30 +73,24 @@ def fig_teacher_vs_student():
     ent = man["non_gold_mean_binary_entropy"]
     corr = v4["teacher_vs_student_corr_s123"]
 
-    teacher_aucs = {
-        "base_v1": 0.8918727754877356,
-        "base_label_smooth_005": 0.8918727754877356,
-        "base_temp_matched": 0.8918727754877356,
-        "actual_replace_sol": 0.8892051106061215,
-        "base_redundant_4th": 0.891968094901562,
-        "qwen_add": 0.890560900250942,
-        "combined": 0.888266493450775,
-    }
-    # (arm_key, display_label, K, is_control, x_jitter_auc, panel_a_offset, panel_b_offset, use_arrow_b)
+    teacher_aucs = v4["teacher_gt58_soft_auc"]
+    # (arm_key, display_label, K, is_control, x_jitter_auc, panel_a_offset, panel_b_offset, arrow_a, arrow_b)
+    # Only the two monotonic-transform K=3 controls tied with base at 0.891873 are offset slightly in panel (a);
+    # base (0.891873) and redundant 4th (0.891968) sit at their true unshifted x-coordinates.
     spec = [
-        ("base_v1", "base", 3, False, 0.0, (-6, -7, "right"), (6, -6, "left"), False),
-        ("base_label_smooth_005", "base + LS(0.05)", 3, True, -0.00010, (-5, -3, "right"), (-6, -12, "right"), False),
-        ("base_temp_matched", "base + temp", 3, True, 0.00000, (-5, 4, "right"), (12, -13, "left"), True),
-        ("actual_replace_sol", "Sol->Harness", 3, False, 0.0, (-5, -14, "right"), (6, 2, "left"), False),
-        ("base_redundant_4th", "redundant 4th", 4, True, 0.00010, (6, 2, "left"), (-6, 0, "right"), False),
-        ("qwen_add", "+Qwen", 4, False, 0.0, (6, -1, "left"), (8, -3, "left"), False),
-        ("combined", "combined", 4, False, 0.0, (5, 16, "left"), (12, 16, "left"), True),
+        ("base_v1", "base", 3, False, 0.0, (-6, -7, "right"), (6, -6, "left"), False, False),
+        ("base_label_smooth_005", "base + LS(0.05)", 3, True, -0.00014, (-5, -4, "right"), (-6, -12, "right"), False, False),
+        ("base_temp_matched", "base + temp", 3, True, -0.00007, (-5, 4, "right"), (12, -13, "left"), False, True),
+        ("actual_replace_sol", "Sol->Harness", 3, False, 0.0, (-5, -14, "right"), (6, 2, "left"), False, False),
+        ("base_redundant_4th", "redundant 4th", 4, True, 0.0, (6, 2, "left"), (-6, 0, "right"), False, False),
+        ("qwen_add", "+Qwen", 4, False, 0.0, (6, -1, "left"), (8, -3, "left"), False, False),
+        ("combined", "combined", 4, False, 0.0, (12, 16, "left"), (12, 16, "left"), True, True),
     ]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.1), sharey=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.2), sharey=True)
 
     legend_seen = set()
-    for key, label, k, is_ctrl, xjit, off_a, off_b, arrow_b in spec:
+    for key, label, k, is_ctrl, xjit, off_a, off_b, arrow_a, arrow_b in spec:
         per_s = ms[key]["delta_vs_base_per_seed"]
         vals = [per_s["seed1"], per_s["seed2"], per_s["seed3"]]
         mean = ms[key]["delta_vs_base_mean"]
@@ -115,7 +109,7 @@ def fig_teacher_vs_student():
         legend_seen.add(cat)
 
         for ax, xval, (dx, dy, ha), add_lbl, use_arr in (
-            (ax1, tauc, off_a, True, False),
+            (ax1, tauc, off_a, True, arrow_a),
             (ax2, h, off_b, False, arrow_b),
         ):
             ax.plot([xval, xval], [min(vals), max(vals)], color=AXIS, linewidth=1.8, solid_capstyle="round", zorder=1)
@@ -148,7 +142,7 @@ def fig_teacher_vs_student():
         ax.axhline(0, color=AXIS, linewidth=0.8)
         ax.yaxis.grid(True, color=GRID, linewidth=0.5)
         ax.set_axisbelow(True)
-        ax.set_ylim(-0.005, 0.0285)
+        ax.set_ylim(-0.005, 0.0325)
 
     ax1.set_xlim(0.8876, 0.8933)
     ax1.set_xlabel("teacher soft-label macro AUC vs. GT58 (span = 0.0037)")
@@ -156,7 +150,7 @@ def fig_teacher_vs_student():
     ax1.set_title("(a) Teacher AUC vs. 3-seed student gain", fontsize=8.2, color=INK, pad=6)
     ax1.text(
         0.03,
-        0.96,
+        0.97,
         f"n = {corr['n']} arms (3 seeds each)\n"
         f"Spearman rho = {corr['spearman_rho']:.2f} (exact p = {corr['spearman_exact_two_sided_p']:.2f})\n"
         f"Pearson r = {corr['pearson_r']:.2f}; hollow = seeds 1 to 3",
@@ -172,10 +166,10 @@ def fig_teacher_vs_student():
     ax2.set_title("(b) Target entropy & K=4 vs. 3-seed student gain", fontsize=8.2, color=INK, pad=6)
     ax2.text(
         0.97,
-        0.96,
+        0.97,
         "4th binary source lowers entropy\n"
-        "(0.344 -> 0.293 to 0.306)\n"
-        "redundant 4th matches +Qwen",
+        "from 0.344 (base) to 0.293 & 0.306\n"
+        "redundant 4th matches +Qwen point gain",
         transform=ax2.transAxes,
         va="top",
         ha="right",

@@ -1,9 +1,13 @@
 {
   "passed": true,
-  "file_count": 25,
+  "file_count": 26,
   "py_compile_checked": 11,
   "violations": [],
   "files": {
+    ".gitattributes": {
+      "bytes": 19,
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
+    },
     ".gitignore": {
       "bytes": 65,
       "sha256": "31cfafe5b295e68e49ac98a8ac6be53c6a130586e23bb5bca30669cfcde1a471"
@@ -13,12 +17,12 @@
       "sha256": "daf9a7fd47b5098d8137ad8d099bff0084ad0346a18bbf29528dd280ff01cc76"
     },
     "analysis/eval_v4_controls_and_multiseed.py": {
-      "bytes": 14922,
-      "sha256": "4fd571257ec0e25772db229aa8bdc55c0a46ab3e3a3f24fc5eee41ca8acdcce1"
+      "bytes": 15016,
+      "sha256": "f8b598fc6f893ca7ecae55391121d50908cab6d62efa66e84ff23f318b07f4b7"
     },
     "analysis/harness_comparison.json": {
-      "bytes": 2549,
-      "sha256": "d2771013d7c5187bdf7b3a1e5fded3e1f907f833267670a243922b8024c556b0"
+      "bytes": 2470,
+      "sha256": "7d0dca03cafafb9b1d481cb5e6d4c94f2b8a52b5db66e9f6586199d407db056d"
     },
     "analysis/harness_comparison.py": {
       "bytes": 5358,
@@ -29,8 +33,8 @@
       "sha256": "760823f30ec8ad1eeba7f9ce6dacc90b998d12d489d48823ccd765b1536e2146"
     },
     "analysis/reviewer_response_diagnostics.json": {
-      "bytes": 8511,
-      "sha256": "3bfcf32adea55cc598acb334f60c9fc58eaad76b813d5d43daa874c97cecd1d5"
+      "bytes": 8243,
+      "sha256": "3118b807a955315191957002caa2aa20229b342298731f23ad33bf36352cc5c1"
     },
     "analysis/reviewer_response_diagnostics.py": {
       "bytes": 12790,
@@ -45,52 +49,52 @@
       "sha256": "28aae7a52198b0ed2e183c9d2a97fc0ecc870710ef58b97972475449d04366c9"
     },
     "analysis/shared_error_summary.json": {
-      "bytes": 4088,
-      "sha256": "04eb318721b939709218fc4361c23223905bd02803f46d976fbbb2c87fdf7d69"
+      "bytes": 3952,
+      "sha256": "ea09aad21c316809d2784b14c9c1add3302fa7a6c9bba8fcf73b733dc955b45c"
     },
     "analysis/teacher_controls_manifest.json": {
       "bytes": 2323,
       "sha256": "52917f8471c6da561df96f9eb2919ea2d77b85fab947a28ddbce77bc5d82ca1d"
     },
     "analysis/v4_controls_20261125_final.json": {
-      "bytes": 18261,
-      "sha256": "9e32cd141e422db2b4c484f96bc7cbf9188353556bfe8551323db83cc2b29d1f"
+      "bytes": 18584,
+      "sha256": "12549595236d003c914eb47b104980495ab88ff4c661ad956b3cb102f56af830"
     },
     "build_and_audit_release.py": {
-      "bytes": 5392,
-      "sha256": "8867b9dac52c30ce4694d0978cebc73aa05013db49415e99c451d4dce9d07e40"
+      "bytes": 5800,
+      "sha256": "da3ad4e6f1f7f3a710fd4f0b1b5d55a96698e4de44a0a4030228f7b91292648e"
     },
     "figures/make_figures.py": {
-      "bytes": 7593,
-      "sha256": "15adf6b2bf209a565c358c04e6b84e1f0c4d82a1600cfadbc7f4a7509cd783f8"
+      "bytes": 7584,
+      "sha256": "74c635541cfb181796f1f50df925029bc20c65ee4f3a1a9393605787fd0949a2"
     },
     "LICENSE": {
       "bytes": 1146,
       "sha256": "22141391f2f42894b73cbc9fbfc9766b4e85f6e3cfcde9ab8518665e96173ef8"
     },
     "prompts/effusion_ablation_prompts.md": {
-      "bytes": 1907,
-      "sha256": "412b160d14081b7e473e970e080ebc60dc65e07c4e879d6641b7f689a95abcdd"
+      "bytes": 2320,
+      "sha256": "bdaab4f17363e5f09dccfcc4f66bb308ec8146c817d472a747eac986615231b1"
     },
     "prompts/luna_and_sol_verify_prompt.txt": {
-      "bytes": 2659,
-      "sha256": "4557cef9cfe49cabedc67916be0feba37c0078c547b3f9f3d60772c0c73e1381"
+      "bytes": 2633,
+      "sha256": "08f0653c3dda9c1661253fcebf55fe5e97e250ec01408700b25a81307e3d7417"
     },
     "prompts/qwen38_prompt.txt": {
-      "bytes": 2230,
-      "sha256": "1497bc630dd995fb0f1a5e7d6a9cb33dc9de3fad95eddf95e7c5e32567bc2039"
+      "bytes": 2213,
+      "sha256": "dcb4eb5c35fd6032a559c7d631333117b0ffe1dff9b11ccce21f7a9ff56d9049"
     },
     "prompts/sol_orchestrated_harness_prompt.txt": {
       "bytes": 3921,
       "sha256": "7d0a0d84827ebe64a5d843acb6715f9b87a1039dac5f8327f98fdc6b9e3c4436"
     },
     "protocols/CONFIRMATORY_EXPERIMENT_PLAN.md": {
-      "bytes": 3471,
-      "sha256": "2f758d7dbdad2142a13ee54695e41feb8051ba03c8951c6b147d9a36d0a094d7"
+      "bytes": 4103,
+      "sha256": "c314debfbde33c6d42d6e4f14d15832a97d55a919a3984340f87a3eec14e8939"
     },
     "README.md": {
-      "bytes": 4445,
-      "sha256": "4683fdaede7253823af8b1ea7de0e0ee75bc78f189c5c136137182fcf83e51ed"
+      "bytes": 4619,
+      "sha256": "d61c32593e6d0ce32867564c8b1c504ed2f00a644c64a454764f1d95287f8b5a"
     },
     "rules/build_entropy_matched_controls.py": {
       "bytes": 8591,

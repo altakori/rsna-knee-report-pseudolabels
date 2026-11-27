@@ -84,13 +84,21 @@ def main() -> None:
     ):
         shutil.copy2(paper / rel_file, rel / rel_file)
 
-    # 3. Syntax-check every Python file in the release package
+    # 3. Normalize all text files to LF so working-tree SHA-256 matches Git LF blobs exactly
+    for p in sorted(rel.rglob("*")):
+        if p.is_dir() or p.name == "PRIVACY_AUDIT.json" or "__pycache__" in p.parts or ".git" in p.parts:
+            continue
+        raw = p.read_bytes()
+        if b"\r\n" in raw:
+            p.write_bytes(raw.replace(b"\r\n", b"\n"))
+
+    # 4. Syntax-check every Python file in the release package
     py_files = sorted(rel.rglob("*.py"))
     for pf in py_files:
         py_compile.compile(str(pf), doraise=True)
 
-    # 4. Automated privacy & leakage audit across all release files
-    dicom_uid_re = re.compile(r"\b1\.2\.\d+(?:\.\d+){3,}\b")
+    # 5. Automated privacy & leakage audit across all release files (both 1.2.* and 2.25.* UIDs)
+    dicom_uid_re = re.compile(r"\b(?:1\.2|2\.25)\.\d+(?:\.\d+){2,}\b")
     secret_re = re.compile(
         r"(?:sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|BEGIN (?:RSA|OPENSSH) PRIVATE KEY)"
     )

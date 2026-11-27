@@ -13,10 +13,12 @@ Replace only the `Effusion` definition line in `qwen38_prompt.txt` (keeping all 
 
 ## Variant B: Graded Three-Level Severity Schema (Non-Binary)
 
-Replace forced-binary `{0, 1}` with an explicit three-level ordinal code `{0, 1, 2}` per finding:
-- `0`: explicitly absent or not mentioned (or purely physiological/trace fluid for Effusion).
-- `1`: trace, small, mild, possible, or equivocal finding in the report.
+Replace forced-binary `{0, 1}` with an explicit three-level ordinal code `{0, 1, 2}` per finding (matching `analysis/run_dgx_prompt_ablation.py` verbatim):
+- `0`: explicitly absent, not mentioned, historical/healed only, or purely physiologic/normal fluid.
+- `1`: trace, minimal, tiny, small, mild, borderline, possible, or equivocal current finding.
 - `2`: definite moderate-to-large or unambiguous current pathological finding.
+
+Note: `baseline_qwen` in `run_dgx_prompt_ablation.py` reuses the verbatim Qwen user instruction block (`prompts/qwen38_prompt.txt`) paired with a concise-reasoning system prompt (`You are a careful research annotator. Keep reasoning concise. Return only compact JSON as {"labels":[12 binary integers]} without explanation.`).
 
 Evaluation plan on blinded reports (before joining GT58 or a new 100 to 200 study specialist holdout):
 1. Compute continuous macro ROC-AUC directly on `{0, 1, 2}` (threshold-free).
