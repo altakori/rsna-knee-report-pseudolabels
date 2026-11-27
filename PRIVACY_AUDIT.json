@@ -13,8 +13,8 @@
       "sha256": "31cfafe5b295e68e49ac98a8ac6be53c6a130586e23bb5bca30669cfcde1a471"
     },
     "analysis/eval_dgx_prompt_ablation.py": {
-      "bytes": 8069,
-      "sha256": "daf9a7fd47b5098d8137ad8d099bff0084ad0346a18bbf29528dd280ff01cc76"
+      "bytes": 11049,
+      "sha256": "70cef6a8bbf68579198ac1d1acb8c4b004c9d4062b16b6f005f55fcb7c9482e9"
     },
     "analysis/eval_v4_controls_and_multiseed.py": {
       "bytes": 15016,
@@ -29,8 +29,8 @@
       "sha256": "104ca7fdbf7a7b400b82388b332181ba4d972d116032658ad85ec058ef97374e"
     },
     "analysis/prompt_ablation_summary.json": {
-      "bytes": 19766,
-      "sha256": "760823f30ec8ad1eeba7f9ce6dacc90b998d12d489d48823ccd765b1536e2146"
+      "bytes": 20401,
+      "sha256": "6cd2e87c94df1cd272f101913f14f37bcf30a56b14a32fd029c150dc5c8ae23c"
     },
     "analysis/reviewer_response_diagnostics.json": {
       "bytes": 8243,
@@ -61,12 +61,12 @@
       "sha256": "12549595236d003c914eb47b104980495ab88ff4c661ad956b3cb102f56af830"
     },
     "build_and_audit_release.py": {
-      "bytes": 5800,
-      "sha256": "da3ad4e6f1f7f3a710fd4f0b1b5d55a96698e4de44a0a4030228f7b91292648e"
+      "bytes": 5867,
+      "sha256": "564eb33c3810b3e37fb61ef139c1244cd43a42acf81721e892afecb4525172c3"
     },
     "figures/make_figures.py": {
-      "bytes": 7584,
-      "sha256": "74c635541cfb181796f1f50df925029bc20c65ee4f3a1a9393605787fd0949a2"
+      "bytes": 7582,
+      "sha256": "de7be4d00c28783cade3f619a27c3b5214692171b3b61b4054ccc599a4d29068"
     },
     "LICENSE": {
       "bytes": 1146,
@@ -89,12 +89,12 @@
       "sha256": "7d0a0d84827ebe64a5d843acb6715f9b87a1039dac5f8327f98fdc6b9e3c4436"
     },
     "protocols/CONFIRMATORY_EXPERIMENT_PLAN.md": {
-      "bytes": 4103,
-      "sha256": "c314debfbde33c6d42d6e4f14d15832a97d55a919a3984340f87a3eec14e8939"
+      "bytes": 4265,
+      "sha256": "1b84c25eb472defc4a50acf5baf3026cd22c61974980111aa8a75326bd520c1a"
     },
     "README.md": {
-      "bytes": 4619,
-      "sha256": "d61c32593e6d0ce32867564c8b1c504ed2f00a644c64a454764f1d95287f8b5a"
+      "bytes": 4720,
+      "sha256": "12833c6a061fd63df1d4572f9c7875b9692aab9378117a42f9b8014e62e9e113"
     },
     "rules/build_entropy_matched_controls.py": {
       "bytes": 8591,

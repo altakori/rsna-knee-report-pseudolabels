@@ -713,5 +713,34 @@
       "only_b_correct": 22,
       "exact_mcnemar_p": 0.3240086000878364
     }
+  },
+  "ordinal_bootstrap_2000": {
+    "method": "percentile_study_bootstrap",
+    "n_draws": 2000,
+    "seed": 20261125,
+    "targets": {
+      "Effusion": {
+        "n_valid_draws": 2000,
+        "ordinal_auc_ci95": [
+          0.6506559261328998,
+          0.8503181818181818
+        ],
+        "delta_vs_ge1_ci95": [
+          0.030013922798849273,
+          0.18758960573476696
+        ]
+      },
+      "MCL": {
+        "n_valid_draws": 2000,
+        "ordinal_auc_ci95": [
+          0.925,
+          1.0
+        ],
+        "delta_vs_ge1_ci95": [
+          0.01586681547619053,
+          0.1102604166666667
+        ]
+      }
+    }
   }
 }

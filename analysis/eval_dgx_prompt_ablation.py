@@ -12,6 +12,8 @@ import argparse
 import csv
 import hashlib
 import json
+import math
+import random
 from math import comb
 from pathlib import Path
 
@@ -93,12 +95,81 @@ def load_preds(path: Path) -> tuple[dict[tuple[str, str], int], str]:
     return out, h
 
 
+def ordinal_bootstrap_from_counts(
+    summary: dict,
+    targets: tuple[str, ...] = ("Effusion", "MCL"),
+    n_boot: int = 2000,
+    seed: int = 20261125,
+) -> dict:
+    """Reproducible study-level bootstrap CIs (percentile) for ordinal {0,1,2} AUC and delta vs graded>=1.
+
+    Reconstructs the exact 58 (gt, level) pairs per target from the aggregate confusion matrices
+    of graded_3level_ge1 and graded_3level_ge2 (zero StudyInstanceUIDs required).
+    """
+    rng = random.Random(seed)
+    ge1 = summary["arms"]["graded_3level_ge1"]["per_target"]
+    ge2 = summary["arms"]["graded_3level_ge2"]["per_target"]
+    out = {"method": "percentile_study_bootstrap", "n_draws": n_boot, "seed": seed, "targets": {}}
+    for t in targets:
+        c1, c2 = ge1[t], ge2[t]
+        pairs: list[tuple[int, int]] = (
+            [(1, 2)] * c2["tp"]
+            + [(1, 1)] * (c1["tp"] - c2["tp"])
+            + [(1, 0)] * c1["fn"]
+            + [(0, 2)] * c2["fp"]
+            + [(0, 1)] * (c1["fp"] - c2["fp"])
+            + [(0, 0)] * c1["tn"]
+        )
+        n = len(pairs)
+        ord_aucs: list[float] = []
+        deltas_vs_ge1: list[float] = []
+        for _ in range(n_boot):
+            sample = [pairs[rng.randrange(n)] for _ in range(n)]
+            ys = [p[0] for p in sample]
+            ao = roc_auc(ys, [float(p[1]) for p in sample])
+            a1 = roc_auc(ys, [float(p[1] >= 1) for p in sample])
+            if not math.isnan(ao) and not math.isnan(a1):
+                ord_aucs.append(ao)
+                deltas_vs_ge1.append(ao - a1)
+        ord_aucs.sort()
+        deltas_vs_ge1.sort()
+
+        def pct(arr: list[float], q: float) -> float:
+            pos = q * (len(arr) - 1)
+            lo = int(math.floor(pos))
+            hi = min(len(arr) - 1, lo + 1)
+            return arr[lo] + (pos - lo) * (arr[hi] - arr[lo])
+
+        out["targets"][t] = {
+            "n_valid_draws": len(ord_aucs),
+            "ordinal_auc_ci95": [pct(ord_aucs, 0.025), pct(ord_aucs, 0.975)],
+            "delta_vs_ge1_ci95": [pct(deltas_vs_ge1, 0.025), pct(deltas_vs_ge1, 0.975)],
+        }
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--train-csv", type=Path, required=True)
-    ap.add_argument("--pred-dir", type=Path, required=True)
+    ap.add_argument("--train-csv", type=Path, required=False)
+    ap.add_argument("--pred-dir", type=Path, required=False)
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument(
+        "--add-bootstrap-to-summary",
+        type=Path,
+        default=None,
+        help="Recompute 2,000-draw ordinal bootstrap CIs directly from an existing aggregate summary JSON.",
+    )
     args = ap.parse_args()
+
+    if args.add_bootstrap_to_summary is not None:
+        summary = json.loads(args.add_bootstrap_to_summary.read_text(encoding="utf-8"))
+        summary["ordinal_bootstrap_2000"] = ordinal_bootstrap_from_counts(summary)
+        args.output.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(summary["ordinal_bootstrap_2000"], indent=2))
+        return
+
+    if args.train_csv is None or args.pred_dir is None:
+        ap.error("--train-csv and --pred-dir are required unless --add-bootstrap-to-summary is given")
 
     gt: dict[tuple[str, str], int] = {}
     uids: list[str] = []
@@ -175,6 +246,7 @@ def main() -> None:
             "graded_ge2_vs_graded_ge1_effusion_58": pair_mcnemar(graded_ge2, graded_ge1, eff_keys),
         },
     }
+    summary["ordinal_bootstrap_2000"] = ordinal_bootstrap_from_counts(summary)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({

@@ -168,7 +168,7 @@ def fig_teacher_vs_student():
         0.97,
         0.97,
         "4th binary source lowers entropy\n"
-        "from 0.344 (base) to 0.293 & 0.306\n"
+        "from 0.344 (base) to 0.293-0.306\n"
         "redundant 4th matches +Qwen point gain",
         transform=ax2.transAxes,
         va="top",

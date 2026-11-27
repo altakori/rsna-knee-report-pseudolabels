@@ -25,7 +25,7 @@ Public code, verbatim prompts, deterministic label rules, and aggregate-only ana
   - `make_figures.py`: Reproduces Figure 1 and Figure 2 directly from the aggregate JSON summaries.
 - `protocols/`
   - `CONFIRMATORY_EXPERIMENT_PLAN.md`: Remaining external confirmatory protocol (locked 100 to 200 study MSK specialist holdout and unified single-pipeline 3-fold CoAtNet 5-seed confirmation).
-- `PRIVACY_AUDIT.json`: Automated verification receipt confirming zero StudyInstanceUIDs, zero radiology report text, zero derived study-level labels, zero secrets, and SHA-256 digests for every released file.
+- `PRIVACY_AUDIT.json`: Automated regex audit receipt checking released files for DICOM UID patterns (`1.*`/`2.*` OIDs and `2.25.<int>` UUID-derived UIDs) and secret/key patterns, plus LF-normalized SHA-256 digests for every released file. No study-level CSVs or report text files are included in this release.
 
 ## Data availability
 

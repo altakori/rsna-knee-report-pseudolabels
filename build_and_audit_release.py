@@ -97,8 +97,9 @@ def main() -> None:
     for pf in py_files:
         py_compile.compile(str(pf), doraise=True)
 
-    # 5. Automated privacy & leakage audit across all release files (both 1.2.* and 2.25.* UIDs)
-    dicom_uid_re = re.compile(r"\b(?:1\.2|2\.25)\.\d+(?:\.\d+){2,}\b")
+    # 5. Automated privacy & leakage audit across all release files:
+    #    catches multi-component OIDs (1.* / 2.*) and UUID-derived DICOM UIDs (2.25.<int>)
+    dicom_uid_re = re.compile(r"\b(?:2\.25\.\d{10,}|[12](?:\.\d+){3,})\b")
     secret_re = re.compile(
         r"(?:sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|BEGIN (?:RSA|OPENSSH) PRIVATE KEY)"
     )
